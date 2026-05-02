@@ -82,26 +82,57 @@ const VideoCard = ({ p }: { p: VideoProject }) => {
   );
 };
 
-const AudiobookRow = ({ p, i }: { p: Project; i: number }) => (
-  <div className="grid grid-cols-12 items-baseline gap-4 py-5 border-b border-border">
-    <span className="col-span-1 font-display italic text-sm text-muted-foreground">
-      {String(i + 1).padStart(2, "0")}
-    </span>
-    <span className="col-span-11 md:col-span-7 font-display text-2xl md:text-3xl">
-      {p.title}
-    </span>
-    <span className="col-span-12 md:col-span-4 text-xs md:text-sm text-muted-foreground md:text-right">
-      {p.meta || ""}
-    </span>
-  </div>
-);
+const AudiobookCard = ({ p }: { p: Project }) => {
+  const [author, publisher] = (p.meta || "").split("·").map((s) => s.trim());
+  return (
+    <article className="group">
+      <div className="relative aspect-[2/3] overflow-hidden bg-ink rounded-sm shadow-md">
+        {p.cover ? (
+          <img
+            src={p.cover}
+            alt={`Capa — ${p.title}`}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div
+            className="absolute inset-0 flex flex-col justify-between p-5"
+            style={{
+              background: `linear-gradient(155deg, hsl(var(--ink)) 0%, hsl(var(--accent) / 0.55) 100%)`,
+            }}
+          >
+            <div className="grain absolute inset-0 opacity-40" />
+            <span className="relative text-[10px] uppercase tracking-[0.3em] text-paper/70">
+              Audiolivro
+            </span>
+            <div className="relative">
+              <h4 className="font-display text-2xl text-paper leading-tight text-balance">
+                {p.title}
+              </h4>
+              {author && (
+                <p className="mt-2 font-display italic text-sm text-paper/80">{author}</p>
+              )}
+            </div>
+            <span className="relative text-[10px] uppercase tracking-[0.25em] text-paper/60">
+              Trampolim · Estúdio
+            </span>
+          </div>
+        )}
+      </div>
+      <h4 className="mt-3 font-display text-lg leading-tight">{p.title}</h4>
+      {p.meta && (
+        <p className="mt-1 text-xs text-muted-foreground">{p.meta}</p>
+      )}
+    </article>
+  );
+};
 
 const AudiobookSection = ({ title, items }: { title: string; items: Project[] }) => (
   <div>
-    <h3 className="text-xs uppercase tracking-[0.3em] text-accent mb-2">{title}</h3>
-    <div>
+    <h3 className="text-xs uppercase tracking-[0.3em] text-accent mb-6">{title}</h3>
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
       {items.map((p, i) => (
-        <AudiobookRow key={p.title + i} p={p} i={i} />
+        <AudiobookCard key={p.title + i} p={p} />
       ))}
     </div>
   </div>
