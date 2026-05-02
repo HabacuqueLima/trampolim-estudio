@@ -62,11 +62,11 @@ const Hero = () => {
           {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="flex gap-12 shrink-0">
               <span>Música</span><span>·</span>
-              <span>Podcasts</span><span>·</span>
-              <span>Audiolivros</span><span>·</span>
-              <span>Vídeos em estúdio</span><span>·</span>
-              <span>Mixagem analógica</span><span>·</span>
+              <span>Mixagem</span><span>·</span>
               <span>Masterização</span><span>·</span>
+              <span>Audiolivros</span><span>·</span>
+              <span>Podcasts</span><span>·</span>
+              <span>Vídeos em estúdio</span><span>·</span>
             </div>
           ))}
         </div>
