@@ -17,12 +17,22 @@ const Contact = () => {
               Respondemos com calma, com proposta clara e com tempo pra ouvir o que
               você quer fazer.
             </p>
-            <a
-              href="mailto:contato@trampolimestudio.com.br"
-              className="inline-flex items-center gap-3 font-display text-2xl md:text-3xl text-paper border-b border-paper/30 hover:text-amber hover:border-amber transition-colors pb-1"
-            >
-              contato@trampolimestudio.com.br →
-            </a>
+            <div className="space-y-5">
+              <a
+                href="mailto:trampolimestudio@gmail.com"
+                className="block font-display text-2xl md:text-3xl text-paper border-b border-paper/30 hover:text-amber hover:border-amber transition-colors pb-1 w-fit"
+              >
+                trampolimestudio@gmail.com →
+              </a>
+              <a
+                href="https://wa.me/5511996275848"
+                target="_blank"
+                rel="noreferrer"
+                className="block font-display text-2xl md:text-3xl text-paper border-b border-paper/30 hover:text-amber hover:border-amber transition-colors pb-1 w-fit"
+              >
+                WhatsApp · +55 11 99627-5848 →
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-5 lg:border-l lg:border-paper/15 lg:pl-12 space-y-10 self-end">
@@ -40,8 +50,8 @@ const Contact = () => {
                 Atendimento
               </p>
               <p className="font-display text-xl leading-snug">
-                Segunda a sábado <br />
-                <span className="italic text-paper/70">conforme agenda de sessões</span>
+                Todos os dias <br />
+                <span className="italic text-paper/70">de segunda a segunda, conforme agenda</span>
               </p>
             </div>
             <div>
@@ -49,9 +59,8 @@ const Contact = () => {
                 Acompanhe
               </p>
               <div className="flex flex-wrap gap-x-5 gap-y-2 font-display text-lg">
-                <a href="#" className="hover:text-amber transition-colors">Instagram ↗</a>
-                <a href="#" className="hover:text-amber transition-colors">YouTube ↗</a>
-                <a href="#" className="hover:text-amber transition-colors">Spotify ↗</a>
+                <a href="https://instagram.com/trampolim_estudio" target="_blank" rel="noreferrer" className="hover:text-amber transition-colors">Instagram ↗</a>
+                <a href="https://www.youtube.com/@trampolimestudio4301" target="_blank" rel="noreferrer" className="hover:text-amber transition-colors">YouTube ↗</a>
               </div>
             </div>
           </div>

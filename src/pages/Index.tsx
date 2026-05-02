@@ -5,6 +5,7 @@ import Services from "@/components/site/Services";
 import Space from "@/components/site/Space";
 import Portfolio from "@/components/site/Portfolio";
 import Artists from "@/components/site/Artists";
+import Social from "@/components/site/Social";
 import Contact from "@/components/site/Contact";
 import { useEffect } from "react";
 
@@ -30,6 +31,7 @@ const Index = () => {
       <Space />
       <Portfolio />
       <Artists />
+      <Social />
       <Contact />
     </main>
   );

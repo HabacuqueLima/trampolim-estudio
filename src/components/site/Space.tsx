@@ -19,8 +19,9 @@ const Space = () => {
           <div className="lg:col-span-6 lg:col-start-7 self-end">
             <p className="text-paper/75 text-lg leading-relaxed">
               No coração do Bixiga, ocupamos um espaço amplo pensado para a escuta —
-              salas tratadas acusticamente, mesa analógica, outboard selecionado,
-              instrumentos disponíveis e um piano de cauda no live room.
+              salas tratadas acusticamente, outboard analógico selecionado,
+              piano Rhodes, órgão Hammond com Leslie, sintetizadores analógicos,
+              baterias vintage e amps valvulados à disposição.
               Tudo cabe. Inclusive o tempo.
             </p>
           </div>
@@ -30,7 +31,7 @@ const Space = () => {
           <figure className="md:col-span-3 relative aspect-[16/10] overflow-hidden">
             <img
               src={liveRoomImg}
-              alt="Live room do Trampolim com piano de cauda e luz natural"
+              alt="Live room do Trampolim com instrumentos vintage e luz natural"
               loading="lazy"
               width={1920}
               height={1200}
@@ -43,24 +44,24 @@ const Space = () => {
           <figure className="md:col-span-2 relative aspect-[16/10] overflow-hidden">
             <img
               src={consoleImg}
-              alt="Detalhe do console analógico do Trampolim"
+              alt="Detalhe do outboard analógico do Trampolim"
               loading="lazy"
               width={1600}
               height={1000}
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
             />
             <figcaption className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.25em] text-paper/80 bg-ink/60 backdrop-blur px-3 py-1.5">
-              Console Analógico
+              Outboard analógico
             </figcaption>
           </figure>
         </div>
 
         <div className="mt-16 grid md:grid-cols-4 gap-8 pt-10 border-t border-paper/15">
           {[
-            { t: "Mesa analógica", d: "Soma e roteamento integralmente analógicos." },
-            { t: "Outboard premium", d: "Pré-amps, compressores e EQs vintage e modernos." },
-            { t: "Microfones", d: "Acervo amplo: Neumann, AKG, Coles, Royer, Shure." },
-            { t: "Live Room", d: "Piano de cauda, bateria, amps e instrumentos disponíveis." },
+            { t: "Outboard analógico", d: "Pré-amps, compressores e EQs vintage e modernos." },
+            { t: "Microfones", d: "Acervo amplo: Neumann, Telefunken, AKG, Coles, RCA, Shure." },
+            { t: "Teclados vintage", d: "Rhodes MK1, Hammond com Leslie e sintetizadores analógicos." },
+            { t: "Live Room", d: "Baterias vintage, amps valvulados e instrumentos disponíveis." },
           ].map((i) => (
             <div key={i.t}>
               <h4 className="font-display text-xl text-amber mb-2">{i.t}</h4>

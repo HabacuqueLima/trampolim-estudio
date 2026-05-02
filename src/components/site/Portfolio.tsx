@@ -6,6 +6,8 @@ import {
   audiobooksProduced,
   audiobooksRecorded,
   type Project,
+  type SpotifyProject,
+  type VideoProject,
 } from "@/data/projects";
 
 type TabKey = "musica" | "podcasts" | "videos" | "audiolivros";
@@ -21,38 +23,85 @@ const tabs: { key: TabKey; label: string; count: number }[] = [
   },
 ];
 
-const ProjectRow = ({ p, i }: { p: Project; i: number }) => {
-  const isLink = p.url && p.url !== "#";
-  const Comp: any = isLink ? "a" : "div";
+const SpotifyCard = ({ p }: { p: SpotifyProject }) => {
+  const src = `https://open.spotify.com/embed/${p.spotify.kind}/${p.spotify.id}?utm_source=trampolim`;
   return (
-    <Comp
-      {...(isLink ? { href: p.url, target: "_blank", rel: "noreferrer" } : {})}
-      className={`group grid grid-cols-12 items-baseline gap-4 py-5 border-b border-border ${
-        isLink ? "cursor-pointer hover:bg-background/60" : ""
-      } transition-colors`}
-    >
-      <span className="col-span-1 font-display italic text-sm text-muted-foreground">
-        {String(i + 1).padStart(2, "0")}
-      </span>
-      <span className="col-span-8 md:col-span-7 font-display text-2xl md:text-3xl group-hover:text-accent transition-colors">
-        {p.title}
-      </span>
-      <span className="col-span-3 md:col-span-3 text-xs md:text-sm text-muted-foreground hidden md:block">
-        {p.meta || ""}
-      </span>
-      <span className="col-span-3 md:col-span-1 text-right text-xs uppercase tracking-[0.2em] text-muted-foreground group-hover:text-accent transition-colors">
-        {isLink ? "Ouvir →" : "—"}
-      </span>
-    </Comp>
+    <article className="group">
+      <div className="relative overflow-hidden bg-muted aspect-square rounded-sm">
+        <iframe
+          src={src}
+          title={p.title}
+          loading="lazy"
+          allow="encrypted-media; clipboard-write; picture-in-picture"
+          className="absolute inset-0 w-full h-full border-0"
+          style={{ colorScheme: "normal" }}
+        />
+      </div>
+      <h4 className="mt-4 font-display text-xl leading-tight">{p.title}</h4>
+    </article>
   );
 };
 
-const Section = ({ title, items }: { title: string; items: Project[] }) => (
+const VideoCard = ({ p }: { p: VideoProject }) => {
+  const thumb =
+    p.youtube.kind === "video"
+      ? `https://img.youtube.com/vi/${p.youtube.id}/hqdefault.jpg`
+      : `https://img.youtube.com/vi/${"FXLETPSabtE"}/hqdefault.jpg`; // fallback for playlists
+  return (
+    <a
+      href={p.url}
+      target="_blank"
+      rel="noreferrer"
+      className="group block"
+    >
+      <div className="relative overflow-hidden bg-ink aspect-video rounded-sm">
+        <img
+          src={thumb}
+          alt={`Thumbnail — ${p.title}`}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-ink/30 group-hover:bg-ink/10 transition-colors" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-full bg-paper/95 text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 24 24" className="w-6 h-6 ml-0.5" fill="currentColor" aria-hidden>
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+        </div>
+        {p.youtube.kind === "playlist" && (
+          <span className="absolute top-3 right-3 text-[10px] uppercase tracking-[0.2em] px-2 py-1 bg-ink/80 text-paper">
+            Playlist
+          </span>
+        )}
+      </div>
+      <h4 className="mt-3 font-display text-xl leading-tight group-hover:text-accent transition-colors">
+        {p.title}
+      </h4>
+    </a>
+  );
+};
+
+const AudiobookRow = ({ p, i }: { p: Project; i: number }) => (
+  <div className="grid grid-cols-12 items-baseline gap-4 py-5 border-b border-border">
+    <span className="col-span-1 font-display italic text-sm text-muted-foreground">
+      {String(i + 1).padStart(2, "0")}
+    </span>
+    <span className="col-span-11 md:col-span-7 font-display text-2xl md:text-3xl">
+      {p.title}
+    </span>
+    <span className="col-span-12 md:col-span-4 text-xs md:text-sm text-muted-foreground md:text-right">
+      {p.meta || ""}
+    </span>
+  </div>
+);
+
+const AudiobookSection = ({ title, items }: { title: string; items: Project[] }) => (
   <div>
     <h3 className="text-xs uppercase tracking-[0.3em] text-accent mb-2">{title}</h3>
     <div>
       {items.map((p, i) => (
-        <ProjectRow key={p.title + i} p={p} i={i} />
+        <AudiobookRow key={p.title + i} p={p} i={i} />
       ))}
     </div>
   </div>
@@ -98,24 +147,24 @@ const Portfolio = () => {
 
         <div className="animate-fade-up" key={active}>
           {active === "musica" && (
-            <div>
-              {music.map((p, i) => <ProjectRow key={p.title} p={p} i={i} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {music.map((p) => <SpotifyCard key={p.title} p={p} />)}
             </div>
           )}
           {active === "podcasts" && (
-            <div>
-              {podcasts.map((p, i) => <ProjectRow key={p.title} p={p} i={i} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              {podcasts.map((p) => <SpotifyCard key={p.title} p={p} />)}
             </div>
           )}
           {active === "videos" && (
-            <div>
-              {videos.map((p, i) => <ProjectRow key={p.title} p={p} i={i} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+              {videos.map((p) => <VideoCard key={p.title} p={p} />)}
             </div>
           )}
           {active === "audiolivros" && (
             <div className="space-y-12">
-              <Section title="Produzidos pelo Trampolim — gravação, edição, revisão e masterização" items={audiobooksProduced} />
-              <Section title="Gravados no Trampolim" items={audiobooksRecorded} />
+              <AudiobookSection title="Produzidos pelo Trampolim — gravação, edição, revisão e masterização" items={audiobooksProduced} />
+              <AudiobookSection title="Gravados no Trampolim" items={audiobooksRecorded} />
             </div>
           )}
         </div>
