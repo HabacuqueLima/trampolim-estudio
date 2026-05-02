@@ -6,6 +6,7 @@ const links = [
   { id: "espaco", label: "Espaço" },
   { id: "portfolio", label: "Portfólio" },
   { id: "artistas", label: "Artistas" },
+  { id: "instagram", label: "Instagram" },
   { id: "contato", label: "Contato" },
 ];
 
