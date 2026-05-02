@@ -2,6 +2,7 @@ export type Project = {
   title: string;
   meta?: string;
   url: string;
+  cover?: string;
 };
 
 // Spotify-embed-friendly: { kind: "album" | "show" | "track", id }
@@ -37,7 +38,6 @@ export const podcasts: SpotifyProject[] = [
   { title: "Pensar o Presente", url: "https://open.spotify.com/show/5ohf3TNjilvC5efVo5j1P8", spotify: { kind: "show", id: "5ohf3TNjilvC5efVo5j1P8" } },
   { title: "Alexandre", url: "https://open.spotify.com/show/6bzmdanO6TCXgHvxuWqXnb", spotify: { kind: "show", id: "6bzmdanO6TCXgHvxuWqXnb" } },
   { title: "Escute as mais velhas", url: "https://open.spotify.com/show/11ZRIwZu4SwghHg3Qadyck", spotify: { kind: "show", id: "11ZRIwZu4SwghHg3Qadyck" } },
-  { title: "Japan House", url: "https://open.spotify.com/episode/37HgfLzNLeRpM0C9YEJpOT", spotify: { kind: "track", id: "37HgfLzNLeRpM0C9YEJpOT" } },
   { title: "Vera Iaconelli", url: "https://open.spotify.com/show/1PYezXaRF4ktNQpUEGnZBo", spotify: { kind: "show", id: "1PYezXaRF4ktNQpUEGnZBo" } },
   { title: "Rita Lee", url: "https://open.spotify.com/show/5AzkxpQZNjw17GA1GXt0Zz", spotify: { kind: "show", id: "5AzkxpQZNjw17GA1GXt0Zz" } },
   { title: "Morto Pela Causa", url: "https://open.spotify.com/show/1bR14zhTqlKXsY6JkzoDDd", spotify: { kind: "show", id: "1bR14zhTqlKXsY6JkzoDDd" } },
@@ -48,7 +48,7 @@ export const podcasts: SpotifyProject[] = [
 export const videos: VideoProject[] = [
   { title: "Fufu Live Sessions", url: "https://youtu.be/FXLETPSabtE", youtube: { kind: "video", id: "FXLETPSabtE" } },
   { title: "Voyou", url: "https://youtu.be/K_hSKY_nluc", youtube: { kind: "video", id: "K_hSKY_nluc" } },
-  { title: "Patterns by Sound Dept", url: "https://www.youtube.com/playlist?list=PL6CaxwDfSYSlYCRVH0vfwXthyr1ZinxIV", youtube: { kind: "playlist", id: "PL6CaxwDfSYSlYCRVH0vfwXthyr1ZinxIV" } },
+  { title: "Patterns by Sound Dept", url: "https://www.youtube.com/watch?v=LBSaMVKaquE", youtube: { kind: "video", id: "LBSaMVKaquE" } },
   { title: "Hurricanes", url: "https://www.youtube.com/watch?v=UZtfMUzmkuc", youtube: { kind: "video", id: "UZtfMUzmkuc" } },
   { title: "Malka Julieta", url: "https://youtu.be/h3sa1oI3rDA", youtube: { kind: "video", id: "h3sa1oI3rDA" } },
   { title: "Yuri Queiroga", url: "https://www.youtube.com/watch?v=7cHTNRNx-cI", youtube: { kind: "video", id: "7cHTNRNx-cI" } },
@@ -82,9 +82,9 @@ export const audiobooksRecorded: Project[] = [
 ];
 
 export const featuredArtists = [
-  "Russo Passapusso", "Cláudia Leitte", "Arnaldo Antunes", "Tiê", "João Gomes",
-  "Thiago Pethit", "Mombojó", "Buhr", "Donatinho", "Xenia França", "Johnny Hooker",
-  "Teto Preto", "Luedji Luna", "Samuel de Saboia", "Ayrton Montarroyos",
+  "Arnaldo Antunes", "Russo Passapusso", "Zélia Duncan", "Fabiana Cozza",
+  "Xênia França", "Max B.O.", "Tiê", "Fabio Zanon", "Cleo Pires",
+  "Rico Dalasam", "Erick Jay", "Criolo", "Maria Alcina",
 ];
 
 export const partners = [
