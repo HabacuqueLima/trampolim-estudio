@@ -41,8 +41,8 @@ const About = () => {
               atento, com respeito profundo à experiência de cada cliente.
             </p>
             <p className="font-display italic text-2xl md:text-3xl text-accent leading-snug pt-4 border-t border-border">
-              "Hoje estamos entre os 20 melhores estúdios de São Paulo —
-              e seguimos tratando cada sessão como única."
+              "Hoje o Trampolim está entre os estúdios mais elogiados de
+              São Paulo — e seguimos tratando cada sessão como única."
             </p>
           </div>
 
@@ -50,7 +50,7 @@ const About = () => {
             {[
               { n: "10+", l: "anos de atuação" },
               { n: "500+", l: "projetos gravados" },
-              { n: "3", l: "frentes de trabalho" },
+              { n: "∞", l: "horas de escuta" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="font-display text-5xl md:text-6xl text-accent">{s.n}</div>
