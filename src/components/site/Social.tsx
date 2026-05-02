@@ -1,18 +1,19 @@
 import { Instagram } from "lucide-react";
+import ig1 from "@/assets/ig/ig-1.jpg";
+import ig2 from "@/assets/ig/ig-2.jpg";
+import ig3 from "@/assets/ig/ig-3.jpg";
+import ig4 from "@/assets/ig/ig-4.jpg";
+import ig5 from "@/assets/ig/ig-5.jpg";
+import ig6 from "@/assets/ig/ig-6.jpg";
 
-// Placeholders visuais — quando o usuário enviar prints reais do feed,
-// basta trocar os src e os href de cada item.
-const posts = Array.from({ length: 6 }).map((_, i) => ({
-  href: "https://instagram.com/trampolim_estudio",
-  caption: [
-    "Sessão de gravação · Sala A",
-    "Detalhe do Hammond + Leslie",
-    "Bateria Ludwig Vistalite",
-    "Mixagem em curso",
-    "Convidados na audição",
-    "Captação ao vivo",
-  ][i],
-}));
+const posts = [
+  { src: ig1, caption: "Sessão vocal · Telefunken U47" },
+  { src: ig6, caption: "Bastidores · sala de controle" },
+  { src: ig3, caption: "Violão clássico em captação" },
+  { src: ig4, caption: "Voz · entrega total" },
+  { src: ig5, caption: "Captação com fita e válvula" },
+  { src: ig2, caption: "Estúdio de vídeo · chroma key" },
+];
 
 const Social = () => {
   return (
@@ -42,32 +43,27 @@ const Social = () => {
           {posts.map((p, i) => (
             <a
               key={i}
-              href={p.href}
+              href="https://instagram.com/trampolim_estudio"
               target="_blank"
               rel="noreferrer"
               className="group relative aspect-square overflow-hidden bg-muted"
             >
-              {/* gradiente decorativo enquanto não há foto real */}
-              <div
-                className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-                style={{
-                  background: `linear-gradient(${135 + i * 30}deg, hsl(var(--accent) / 0.85), hsl(var(--ink) / 0.95))`,
-                }}
+              <img
+                src={p.src}
+                alt={p.caption}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 grain opacity-50" />
-              <div className="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute inset-0 grain opacity-30 mix-blend-multiply" />
+              <div className="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                 <p className="text-paper text-xs font-display italic leading-tight">
                   {p.caption}
                 </p>
               </div>
-              <Instagram className="absolute top-3 right-3 w-4 h-4 text-paper/70" />
+              <Instagram className="absolute top-3 right-3 w-4 h-4 text-paper/90 drop-shadow" />
             </a>
           ))}
         </div>
-
-        <p className="mt-6 text-xs text-muted-foreground italic">
-          * Em breve substituiremos esses cards por posts reais do feed.
-        </p>
       </div>
     </section>
   );
