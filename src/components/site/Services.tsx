@@ -2,12 +2,12 @@ const services = [
   {
     n: "I",
     title: "Música",
-    desc: "Gravação, mixagem e masterização de álbuns, EPs e singles. Captação em sala ampla com equipamentos analógicos selecionados.",
+    desc: "Gravação e produção musical de discos, EPs e singles. Captação em sala ampla, com instrumentos vintage e acervo selecionado de microfones.",
   },
   {
     n: "II",
-    title: "Podcasts",
-    desc: "Gravação, edição e finalização. Parceiros das maiores produtoras do país — Rádio Novelo, Trovão Mídia, entre outras.",
+    title: "Mixagem & Masterização",
+    desc: "Mixagens detalhadas e masterização final, com outboard analógico, monitoração de referência e escuta atenta a cada faixa.",
   },
   {
     n: "III",
@@ -16,8 +16,18 @@ const services = [
   },
   {
     n: "IV",
+    title: "Podcasts",
+    desc: "Gravação, edição e finalização. Parceiros de produtoras como Rádio Novelo, Trovão Mídia, entre outras.",
+  },
+  {
+    n: "V",
     title: "Vídeos em estúdio",
     desc: "Live sessions e captações audiovisuais com captura sonora em qualidade de estúdio.",
+  },
+  {
+    n: "VI",
+    title: "Audições de discos",
+    desc: "Recebemos artistas, equipes e convidados para escutas coletivas. Um lugar de encontro e convivência — não só de gravação.",
   },
 ];
 
@@ -28,15 +38,15 @@ const Services = () => {
         <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-accent mb-6">
-              § Frentes de trabalho
+              § O que fazemos
             </p>
             <h2 className="font-display text-5xl md:text-7xl leading-none">
-              O que <span className="italic">fazemos</span>.
+              Tudo cabe <span className="italic">aqui dentro</span>.
             </h2>
           </div>
           <p className="max-w-md text-foreground/70 leading-relaxed">
-            Quatro frentes que se cruzam pela mesma exigência:
-            qualidade técnica de altíssimo nível e acolhimento do cliente.
+            Da gravação de um disco a uma audição entre amigos —
+            unidos pela mesma exigência: qualidade técnica e acolhimento.
           </p>
         </div>
 
