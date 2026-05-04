@@ -17,7 +17,7 @@ const About = () => {
             <div className="absolute inset-0 grain" />
           </div>
           <p className="mt-4 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-            Fig. 01 — Sala A · Cabine de captação
+            Fig. 01 — Equipamentos topo de linha
           </p>
         </div>
 
