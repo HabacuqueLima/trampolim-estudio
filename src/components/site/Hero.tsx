@@ -25,7 +25,7 @@ const Hero = () => {
         <div className="max-w-7xl mx-auto w-full px-6 lg:px-10">
           <div className="max-w-5xl animate-fade-up">
             <p className="font-display italic text-amber text-lg md:text-xl mb-6">
-              Um estúdio boutique, feito de ouvidos atentos.
+              Um estúdio feito de ouvidos atentos.
             </p>
             <h1 className="font-display text-paper text-[14vw] md:text-[10vw] lg:text-[9rem] leading-[0.85] font-medium tracking-[-0.04em] text-balance">
               Trampolim
@@ -34,7 +34,7 @@ const Hero = () => {
             <div className="mt-10 grid md:grid-cols-3 gap-8 max-w-4xl">
               <p className="text-paper/80 text-base md:text-lg leading-relaxed md:col-span-2">
                 Mais de uma década gravando música, podcasts e audiolivros no coração
-                do Bixiga. Equipamentos analógicos selecionados, espaço imponente e
+                do Bixiga. Equipamentos analógicos selecionados, espaçoso, confortável e
                 um atendimento quase artesanal.
               </p>
               <div className="flex md:justify-end items-end gap-3">

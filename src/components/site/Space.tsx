@@ -12,8 +12,8 @@ const Space = () => {
               § O espaço
             </p>
             <h2 className="font-display text-5xl md:text-7xl leading-[0.95] text-balance">
-              Imponente, <br />
-              <span className="italic text-amber">acolhedor</span>.
+              Espaçoso <br />
+              <span className="italic text-amber">e acolhedor</span>.
             </h2>
           </div>
           <div className="lg:col-span-6 lg:col-start-7 self-end">
