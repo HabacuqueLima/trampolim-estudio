@@ -58,27 +58,45 @@ export const videos: VideoProject[] = [
   { title: "Yannick Delass", url: "https://www.youtube.com/watch?v=yygOR3yphzw", youtube: { kind: "video", id: "yygOR3yphzw" } },
 ];
 
+import junkieCover from "@/assets/books/junkie.jpg";
+import mariaBonitaCover from "@/assets/books/maria-bonita.jpg";
+import apolinariaCover from "@/assets/books/apolinaria.jpg";
+import vegetarianaCover from "@/assets/books/a-vegetariana.jpg";
+import paoAnjosCover from "@/assets/books/pao-dos-anjos.jpg";
+import depoisLoucaCover from "@/assets/books/depois-a-louca-sou-eu.jpg";
+import cinzasCover from "@/assets/books/cinzas-do-norte.jpg";
+import enquantoCover from "@/assets/books/enquanto-voce-esta-aqui.jpg";
+import arvoreCover from "@/assets/books/a-arvore-mais-sozinha.jpg";
+import amorFomeCover from "@/assets/books/o-amor-e-sua-fome.jpg";
+import escrevoCover from "@/assets/books/escrevo-seu-nome-no-arroz.jpg";
+import nobresCover from "@/assets/books/nobres-traficantes.jpg";
+import bobaCover from "@/assets/books/a-boba-da-corte.jpg";
+import corsariaCover from "@/assets/books/corsaria.jpg";
+import ojiichanCover from "@/assets/books/ojiichan.jpg";
+import marmitasCover from "@/assets/books/marmitas-frias.jpg";
+import fimEddyCover from "@/assets/books/o-fim-de-eddy.jpg";
+
 export const audiobooksProduced: Project[] = [
-  { title: "Junkie", meta: "William S. Burroughs · Companhia das Letras", url: "#" },
-  { title: "Maria Bonita", meta: "Adriana Negreiros · Companhia das Letras", url: "#" },
-  { title: "Apolinária", meta: "Bianca Santana · Fósforo Editora", url: "#" },
-  { title: "A Vegetariana", meta: "Han Kang · Editora Todavia", url: "#" },
-  { title: "Pão dos Anjos", meta: "Patti Smith · Companhia das Letras", url: "#" },
-  { title: "Depois a Louca Sou Eu", meta: "Tati Bernardi · Companhia das Letras", url: "#" },
-  { title: "Cinzas do Norte", meta: "Milton Hatoum · Companhia das Letras", url: "#" },
-  { title: "Enquanto Você Está Aqui", meta: "Camila Appel · Fósforo Editora", url: "#" },
-  { title: "A Árvore Mais Sozinha do Mundo", meta: "Mariana Salomão Carrara · Editora Todavia", url: "#" },
+  { title: "Junkie", meta: "William S. Burroughs · Companhia das Letras", url: "#", cover: junkieCover },
+  { title: "Maria Bonita", meta: "Adriana Negreiros · Companhia das Letras", url: "#", cover: mariaBonitaCover },
+  { title: "Apolinária", meta: "Bianca Santana · Fósforo Editora", url: "#", cover: apolinariaCover },
+  { title: "A Vegetariana", meta: "Han Kang · Editora Todavia", url: "#", cover: vegetarianaCover },
+  { title: "Pão dos Anjos", meta: "Patti Smith · Companhia das Letras", url: "#", cover: paoAnjosCover },
+  { title: "Depois a Louca Sou Eu", meta: "Tati Bernardi · Companhia das Letras", url: "#", cover: depoisLoucaCover },
+  { title: "Cinzas do Norte", meta: "Milton Hatoum · Companhia das Letras", url: "#", cover: cinzasCover },
+  { title: "Enquanto Você Está Aqui", meta: "Camila Appel · Fósforo Editora", url: "#", cover: enquantoCover },
+  { title: "A Árvore Mais Sozinha do Mundo", meta: "Mariana Salomão Carrara · Editora Todavia", url: "#", cover: arvoreCover },
 ];
 
 export const audiobooksRecorded: Project[] = [
-  { title: "O Amor e Sua Fome", meta: "Lorena Portela · Editora Todavia", url: "#" },
-  { title: "Escrevo Seu Nome no Arroz", meta: "Caetano Romão · Fósforo Editora", url: "#" },
-  { title: "Nobres Traficantes", meta: "Bruno Abbud · Companhia das Letras", url: "#" },
-  { title: "A Boba da Corte", meta: "Tati Bernardi · Fósforo Editora", url: "#" },
-  { title: "Corsária", meta: "Marilene Felinto · Fósforo Editora", url: "#" },
-  { title: "Ojiichan", meta: "Oscar Nakasato · Fósforo Editora", url: "#" },
-  { title: "Marmitas Frias e Requentadas", meta: "Ricardo Terto · Fósforo Editora", url: "#" },
-  { title: "O Fim de Eddy", meta: "Édouard Louis · Editora Todavia", url: "#" },
+  { title: "O Amor e Sua Fome", meta: "Lorena Portela · Editora Todavia", url: "#", cover: amorFomeCover },
+  { title: "Escrevo Seu Nome no Arroz", meta: "Caetano Romão · Fósforo Editora", url: "#", cover: escrevoCover },
+  { title: "Nobres Traficantes", meta: "Bruno Abbud · Companhia das Letras", url: "#", cover: nobresCover },
+  { title: "A Boba da Corte", meta: "Tati Bernardi · Fósforo Editora", url: "#", cover: bobaCover },
+  { title: "Corsária", meta: "Marilene Felinto · Fósforo Editora", url: "#", cover: corsariaCover },
+  { title: "Ojiichan", meta: "Oscar Nakasato · Fósforo Editora", url: "#", cover: ojiichanCover },
+  { title: "Marmitas Frias e Requentadas", meta: "Ricardo Terto · Fósforo Editora", url: "#", cover: marmitasCover },
+  { title: "O Fim de Eddy", meta: "Édouard Louis · Editora Todavia", url: "#", cover: fimEddyCover },
 ];
 
 export const featuredArtists = [
