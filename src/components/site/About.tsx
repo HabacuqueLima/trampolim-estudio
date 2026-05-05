@@ -17,7 +17,7 @@ const About = () => {
             <div className="absolute inset-0 grain" />
           </div>
           <p className="mt-4 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-            Fig. 01 — Equipamentos topo de linha
+            Fig. 01
           </p>
         </div>
 
@@ -41,7 +41,7 @@ const About = () => {
               atento, com respeito profundo à experiência de cada cliente.
             </p>
             <p className="font-display italic text-2xl md:text-3xl text-accent leading-snug pt-4 border-t border-border">
-              "Hoje o Trampolim está entre os estúdios mais elogiados de
+              "Hoje o Trampolim se destaca entre os estúdios profissionais de
               São Paulo — e seguimos tratando cada sessão como única."
             </p>
           </div>
