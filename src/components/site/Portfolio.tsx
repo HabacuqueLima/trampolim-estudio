@@ -24,18 +24,33 @@ const tabs: { key: TabKey; label: string; count: number }[] = [
 ];
 
 const SpotifyCard = ({ p }: { p: SpotifyProject }) => {
+  const [loaded, setLoaded] = useState(false);
   const src = `https://open.spotify.com/embed/${p.spotify.kind}/${p.spotify.id}?utm_source=trampolim`;
   return (
     <article className="group">
       <div className="relative overflow-hidden bg-muted rounded-sm h-[352px]">
-        <iframe
-          src={src}
-          title={p.title}
-          loading="lazy"
-          allow="encrypted-media; clipboard-write; picture-in-picture"
-          className="absolute inset-0 w-full h-full border-0"
-          style={{ colorScheme: "normal" }}
-        />
+        {loaded ? (
+          <iframe
+            src={src}
+            title={p.title}
+            loading="lazy"
+            allow="encrypted-media; clipboard-write; picture-in-picture"
+            className="absolute inset-0 w-full h-full border-0"
+            style={{ colorScheme: "normal" }}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setLoaded(true)}
+            aria-label={`Tocar ${p.title} no Spotify`}
+            className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 bg-ink text-paper hover:bg-ink/90 transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="w-12 h-12" fill="currentColor" aria-hidden>
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.41c-.2.32-.61.42-.93.22-2.55-1.56-5.76-1.91-9.54-1.05-.36.08-.72-.14-.81-.5-.08-.36.14-.72.5-.81 4.13-.94 7.69-.53 10.55 1.21.32.2.42.61.23.93zm1.22-2.72c-.25.4-.77.52-1.17.27-2.92-1.79-7.37-2.31-10.82-1.26-.45.13-.92-.12-1.05-.56-.13-.45.12-.92.56-1.05 3.95-1.2 8.85-.62 12.21 1.44.4.25.52.77.27 1.16zm.11-2.83c-3.5-2.08-9.28-2.27-12.62-1.26-.54.16-1.11-.14-1.27-.68-.16-.54.14-1.11.68-1.27 3.84-1.16 10.22-.94 14.25 1.46.49.29.65.92.36 1.41-.29.49-.92.65-1.4.34z"/>
+            </svg>
+            <span className="text-xs uppercase tracking-[0.2em]">Tocar</span>
+          </button>
+        )}
       </div>
       <h4 className="mt-4 font-display text-xl leading-tight">{p.title}</h4>
     </article>
