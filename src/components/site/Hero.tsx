@@ -35,7 +35,7 @@ const Hero = () => {
               <p className="text-paper/80 text-base md:text-lg leading-relaxed md:col-span-2">
                 Mais de uma década gravando música, podcasts e audiolivros no coração
                 do Bixiga. Equipamentos analógicos selecionados, espaçoso, confortável e
-                um atendimento quase artesanal.
+                um atendimento dedicado e pessoal.
               </p>
               <div className="flex md:justify-end items-end gap-3">
                 <a

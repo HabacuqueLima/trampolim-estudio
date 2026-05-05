@@ -38,7 +38,7 @@ const Space = () => {
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
             />
             <figcaption className="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.25em] text-paper/80 bg-ink/60 backdrop-blur px-3 py-1.5">
-              Live Room — Sala A
+              Sala de gravação
             </figcaption>
           </figure>
           <figure className="md:col-span-2 relative aspect-[16/10] overflow-hidden">
