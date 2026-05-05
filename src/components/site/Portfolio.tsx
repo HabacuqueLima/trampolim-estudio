@@ -27,7 +27,7 @@ const SpotifyCard = ({ p }: { p: SpotifyProject }) => {
   const src = `https://open.spotify.com/embed/${p.spotify.kind}/${p.spotify.id}?utm_source=trampolim`;
   return (
     <article className="group">
-      <div className="relative overflow-hidden bg-muted aspect-square rounded-sm">
+      <div className="relative overflow-hidden bg-muted rounded-sm h-[352px]">
         <iframe
           src={src}
           title={p.title}

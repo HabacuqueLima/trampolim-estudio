@@ -82,7 +82,7 @@ export const audiobooksProduced: Project[] = [
   { title: "Apolinária", meta: "Bianca Santana · Fósforo Editora", url: "#", cover: apolinariaCover },
   { title: "A Vegetariana", meta: "Han Kang · Editora Todavia", url: "#", cover: vegetarianaCover },
   { title: "Pão dos Anjos", meta: "Patti Smith · Companhia das Letras", url: "#", cover: paoAnjosCover },
-  { title: "Depois a Louca Sou Eu", meta: "Tati Bernardi · Companhia das Letras", url: "#", cover: depoisLoucaCover },
+  
   { title: "Cinzas do Norte", meta: "Milton Hatoum · Companhia das Letras", url: "#", cover: cinzasCover },
   { title: "Enquanto Você Está Aqui", meta: "Camila Appel · Fósforo Editora", url: "#", cover: enquantoCover },
   { title: "A Árvore Mais Sozinha do Mundo", meta: "Mariana Salomão Carrara · Editora Todavia", url: "#", cover: arvoreCover },
