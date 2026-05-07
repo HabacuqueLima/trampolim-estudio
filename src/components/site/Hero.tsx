@@ -33,8 +33,8 @@ const Hero = () => {
             </h1>
             <div className="mt-10 grid md:grid-cols-3 gap-8 max-w-4xl">
               <p className="text-paper/80 text-base md:text-lg leading-relaxed md:col-span-2">
-                Mais de uma década gravando música, podcasts e audiolivros no coração
-                do Bixiga. Equipamentos analógicos selecionados, espaçoso, confortável e
+                Mais de uma década produzindo, gravando e mixando música, podcasts e
+                audiolivros no coração do Bixiga. Equipamentos analógicos selecionados, espaçoso, confortável e
                 um atendimento dedicado e pessoal.
               </p>
               <div className="flex md:justify-end items-end gap-3">
