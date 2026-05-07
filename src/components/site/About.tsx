@@ -41,7 +41,7 @@ const About = () => {
               atento, com respeito profundo à experiência de cada cliente.
             </p>
             <p className="font-display italic text-2xl md:text-3xl text-accent leading-snug pt-4 border-t border-border">
-              "Hoje o Trampolim se destaca entre os estúdios profissionais de
+              "Hoje o Trampolim é um destaque entre os estúdios profissionais de
               São Paulo — e seguimos tratando cada sessão como única."
             </p>
           </div>
