@@ -42,17 +42,16 @@ const SpotifyCard = ({ p }: { p: SpotifyProject }) => {
   );
 };
 
-const VideoCard = ({ p }: { p: VideoProject }) => {
+const VideoCard = ({ p, onPlay }: { p: VideoProject; onPlay: (p: VideoProject) => void }) => {
   const thumb =
     p.youtube.kind === "video"
       ? `https://img.youtube.com/vi/${p.youtube.id}/hqdefault.jpg`
       : `https://img.youtube.com/vi/${"FXLETPSabtE"}/hqdefault.jpg`; // fallback for playlists
   return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noreferrer"
-      className="group block"
+    <button
+      type="button"
+      onClick={() => onPlay(p)}
+      className="group block text-left w-full"
     >
       <div className="relative overflow-hidden bg-ink aspect-video rounded-sm">
         <img
@@ -78,7 +77,7 @@ const VideoCard = ({ p }: { p: VideoProject }) => {
       <h4 className="mt-3 font-display text-xl leading-tight group-hover:text-accent transition-colors">
         {p.title}
       </h4>
-    </a>
+    </button>
   );
 };
 
