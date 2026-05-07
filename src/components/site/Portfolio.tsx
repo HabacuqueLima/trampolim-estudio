@@ -171,7 +171,7 @@ const Portfolio = () => {
                   : "border-transparent text-foreground/50 hover:text-foreground"
               }`}
             >
-              {t.label} <span className="ml-2 font-display italic normal-case">— {t.count}</span>
+              {t.label}
             </button>
           ))}
         </div>
