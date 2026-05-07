@@ -42,17 +42,16 @@ const SpotifyCard = ({ p }: { p: SpotifyProject }) => {
   );
 };
 
-const VideoCard = ({ p }: { p: VideoProject }) => {
+const VideoCard = ({ p, onPlay }: { p: VideoProject; onPlay: (p: VideoProject) => void }) => {
   const thumb =
     p.youtube.kind === "video"
       ? `https://img.youtube.com/vi/${p.youtube.id}/hqdefault.jpg`
       : `https://img.youtube.com/vi/${"FXLETPSabtE"}/hqdefault.jpg`; // fallback for playlists
   return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noreferrer"
-      className="group block"
+    <button
+      type="button"
+      onClick={() => onPlay(p)}
+      className="group block text-left w-full"
     >
       <div className="relative overflow-hidden bg-ink aspect-video rounded-sm">
         <img
@@ -78,7 +77,7 @@ const VideoCard = ({ p }: { p: VideoProject }) => {
       <h4 className="mt-3 font-display text-xl leading-tight group-hover:text-accent transition-colors">
         {p.title}
       </h4>
-    </a>
+    </button>
   );
 };
 
@@ -140,6 +139,13 @@ const AudiobookSection = ({ title, items }: { title: string; items: Project[] })
 
 const Portfolio = () => {
   const [active, setActive] = useState<TabKey>("musica");
+  const [playing, setPlaying] = useState<VideoProject | null>(null);
+
+  const embedSrc = playing
+    ? playing.youtube.kind === "playlist"
+      ? `https://www.youtube.com/embed/videoseries?list=${playing.youtube.id}&autoplay=1`
+      : `https://www.youtube.com/embed/${playing.youtube.id}?autoplay=1`
+    : "";
 
   return (
     <section id="portfolio" className="py-24 md:py-36 bg-background">
@@ -189,7 +195,7 @@ const Portfolio = () => {
           )}
           {active === "videos" && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-              {videos.map((p) => <VideoCard key={p.title} p={p} />)}
+              {videos.map((p) => <VideoCard key={p.title} p={p} onPlay={setPlaying} />)}
             </div>
           )}
           {active === "audiolivros" && (
@@ -200,6 +206,39 @@ const Portfolio = () => {
           )}
         </div>
       </div>
+
+      {playing && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={playing.title}
+          onClick={() => setPlaying(null)}
+          className="fixed inset-0 z-50 bg-ink/90 flex items-center justify-center p-4 md:p-8 animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl"
+          >
+            <button
+              type="button"
+              onClick={() => setPlaying(null)}
+              aria-label="Fechar"
+              className="absolute -top-10 right-0 text-paper/80 hover:text-paper text-xs uppercase tracking-[0.2em]"
+            >
+              Fechar ✕
+            </button>
+            <div className="relative aspect-video bg-ink rounded-sm overflow-hidden shadow-2xl">
+              <iframe
+                src={embedSrc}
+                title={playing.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
