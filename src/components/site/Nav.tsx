@@ -28,21 +28,23 @@ const Nav = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-baseline gap-2 group">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
+        <a href="#top" className={`flex items-baseline gap-2 group shrink-0 transition-colors ${scrolled ? "text-foreground" : "text-paper"}`}>
           <span className="font-display text-xl font-semibold tracking-tight">
             Trampolim
           </span>
-          <span className="font-display italic text-sm text-muted-foreground">
+          <span className={`font-display italic text-sm transition-colors ${scrolled ? "text-muted-foreground" : "text-paper/75"}`}>
             estúdio
           </span>
         </a>
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
           {links.map((l) => (
             <a
               key={l.id}
               href={`#${l.id}`}
-              className="text-xs uppercase tracking-[0.18em] text-foreground/70 hover:text-accent transition-colors"
+              className={`text-xs uppercase whitespace-nowrap tracking-[0.1em] xl:tracking-[0.18em] transition-colors ${
+                scrolled ? "text-foreground/70 hover:text-accent" : "text-paper/85 hover:text-amber"
+              }`}
             >
               {l.label}
             </a>
@@ -50,7 +52,11 @@ const Nav = () => {
         </nav>
         <a
           href="#contato"
-          className="hidden md:inline-flex text-xs uppercase tracking-[0.18em] px-4 py-2 border border-foreground/30 hover:bg-foreground hover:text-background transition-all"
+          className={`hidden md:inline-flex shrink-0 whitespace-nowrap text-xs uppercase tracking-[0.1em] xl:tracking-[0.18em] px-4 py-2 border transition-all ${
+            scrolled
+              ? "border-foreground/30 hover:bg-foreground hover:text-background"
+              : "border-paper/50 text-paper hover:bg-paper hover:text-ink"
+          }`}
         >
           Agendar sessão
         </a>

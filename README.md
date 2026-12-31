@@ -13,5 +13,5 @@ npm run dev
 
 ## Publicação
 
-- **GitHub Pages:** automática a cada envio para `main` (`.github/workflows/deploy.yml`).
-- **Outras hospedagens (ex.: Cloudflare Pages):** comando `npm run build`, pasta de saída `dist`.
+Site no ar em https://trampolimestudio.com.br, pela Cloudflare Pages.
+Cada envio para `main` atualiza o site automaticamente (comando `npm run build`, pasta `dist`).
